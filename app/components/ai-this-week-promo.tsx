@@ -16,8 +16,14 @@ import Link from "next/link";
  * corner goes to the explainer post.
  *
  * Renders nothing until the first week has content.
+ *
+ * @param className - Outer spacing. Defaults to "my-12" (used under blog
+ * posts). The home page passes "-mt-6 mb-12" because the card sits right
+ * under the menu, and the menu already has its own space below it.
  */
-export function AiThisWeekPromo() {
+export function AiThisWeekPromo({
+	className = "my-12",
+}: { className?: string } = {}) {
 	// The same week /weekly opens on, so the card matches where its link goes
 	const latest = getWeek(getDefaultWeekStart());
 	if (latest.updates.length === 0) {
@@ -26,7 +32,9 @@ export function AiThisWeekPromo() {
 	const count = latest.updates.length;
 
 	return (
-		<div className="my-12 rounded-lg border border-neutral-200 p-5 dark:border-neutral-800">
+		<div
+			className={`${className} rounded-lg border border-neutral-200 p-5 dark:border-neutral-800`}
+		>
 			<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				<p className="text-xs font-semibold uppercase tracking-wider text-sky-500">
 					AI This Week · {formatWeekRange(latest.start)}
