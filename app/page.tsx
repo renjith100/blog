@@ -33,28 +33,30 @@ export const metadata: Metadata = {
 
 export default function Page() {
 	return (
-		<section>
-			<h1>My Portfolio</h1>
-			<p className="mb-4 paragraph-main">
-				Hello! I'm Renjith, an experienced developer with a passion for crafting
-				clean, efficient, and impactful software. With expertise in TypeScript,
-				Node.js, and modern web technologies like Angular and Next.js, I thrive
-				on building applications that solve real-world problems. I'm deeply
-				curious about the intersection of AI and technology, constantly
-				exploring innovative ways to enhance productivity and create meaningful
-				user experiences. Beyond coding, I'm a lifelong learner with interests
-				in quantum physics, creative problem-solving, and leaving a positive
-				mark through my work. Let's connect and create something amazing
-				together!
-			</p>
-			<div className="my-8">
-				<h2>Certifications</h2>
-				<CredlyBadge badgeId="592ca986-ae30-4118-b9f2-f87d21499c37" />
-			</div>
-			<AiThisWeekPromo />
-			<div className="my-8">
-				<ListBlogPosts />
-			</div>
-		</section>
+		<>
+			<AiThisWeekPromo className="-mt-6 mb-12" />
+			<section>
+				<h1>My Portfolio</h1>
+				<p className="mb-4 paragraph-main">
+					Hello! I'm Renjith, an experienced developer with a passion for
+					crafting clean, efficient, and impactful software. With expertise in
+					TypeScript, Node.js, and modern web technologies like Angular and
+					Next.js, I thrive on building applications that solve real-world
+					problems. I'm deeply curious about the intersection of AI and
+					technology, constantly exploring innovative ways to enhance
+					productivity and create meaningful user experiences. Beyond coding,
+					I'm a lifelong learner with interests in quantum physics, creative
+					problem-solving, and leaving a positive mark through my work. Let's
+					connect and create something amazing together!
+				</p>
+				<div className="my-8">
+					<h2>Certifications</h2>
+					<CredlyBadge badgeId="592ca986-ae30-4118-b9f2-f87d21499c37" />
+				</div>
+				<div className="my-8">
+					<ListBlogPosts />
+				</div>
+			</section>
+		</>
 	);
 }
