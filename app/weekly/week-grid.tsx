@@ -6,17 +6,27 @@ const MAX_ICONS = 3;
 const WEEKS_PER_ROW = 5; // A month has four or five Mondays
 
 /**
- * Returns the Mondays that fall in a month (YYYY-MM). A week belongs to the
- * month its Monday is in, so "Sep 28 – Oct 4" sits in the September row.
+ * Returns the month (YYYY-MM) a week belongs to: the month of its Thursday,
+ * which is the month holding most of the week's days (the ISO week rule).
+ * So "Nov 30 – Dec 6" sits in the December row.
+ *
+ * @param monday - Monday of the week (YYYY-MM-DD)
+ */
+function getWeekMonth(monday: string) {
+	return addDays(monday, 3).slice(0, 7);
+}
+
+/**
+ * Returns the Mondays of the weeks that belong to a month (YYYY-MM).
  */
 function getMondays(month: string) {
 	let monday = getWeekStart(`${month}-01`);
-	if (monday.slice(0, 7) !== month) {
+	if (getWeekMonth(monday) !== month) {
 		monday = addDays(monday, 7);
 	}
 
 	const mondays: string[] = [];
-	while (monday.slice(0, 7) === month) {
+	while (getWeekMonth(monday) === month) {
 		mondays.push(monday);
 		monday = addDays(monday, 7);
 	}
@@ -78,7 +88,7 @@ export function WeekGrid({
 }) {
 	const byStart = new Map(weeks.map((week) => [week.start, week]));
 	const first = weeks[0] && weeks[0].start < current ? weeks[0].start : current;
-	const months = getMonths(first.slice(0, 7), current.slice(0, 7));
+	const months = getMonths(getWeekMonth(first), getWeekMonth(current));
 
 	return (
 		<nav
