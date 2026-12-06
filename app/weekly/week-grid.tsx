@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SourceIcon } from "./sources";
 
 const MAX_ICONS = 3;
-const WEEKS_PER_ROW = 5; // A month has four or five Mondays
+const WEEKS_PER_ROW = 5; // A month has four or five Thursdays
 
 /**
  * Returns the month (YYYY-MM) a week belongs to: the month of its Thursday,
@@ -69,7 +69,7 @@ function getSources(week: Week) {
 
 /**
  * Calendar of weeks, one row per month, from the first week with content to
- * the current month. Weeks with updates show their count and source icons.
+ * the current week's month. Weeks with updates show their count and source icons.
  * Past weeks without updates are greyed out and future weeks are disabled;
  * the current week is always a link.
  *
