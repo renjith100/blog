@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Do Hard Things, Do Your Thing</title>
+<style>
+  /* Follows the blog's theme: the blog sets data-theme on <html>.
+     Everything on this page comes from Graham Weaver's talk; quotes are
+     lightly cleaned up from the transcript. */
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9; --card: #ffffff; --ink: #0f172a; --mute: #475569;
+    --line: #d5dbe3; --soft: #eef2f6;
+    --fear: #dc2626; --fear-soft: rgba(220, 38, 38, 0.12);
+    --brave: #15803d; --brave-soft: rgba(22, 163, 74, 0.12);
+    --gold: #b45309; --gold-soft: rgba(217, 119, 6, 0.14);
+    --slate: #64748b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #111010; --card: #1a1918; --ink: #f0eee8; --mute: #a8a59c;
+      --line: #34322e; --soft: #24221f;
+      --fear: #f87171; --fear-soft: rgba(248, 113, 113, 0.14);
+      --brave: #4ade80; --brave-soft: rgba(74, 222, 128, 0.12);
+      --gold: #fbbf24; --gold-soft: rgba(251, 191, 36, 0.14);
+      --slate: #8b95a5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #111010; --card: #1a1918; --ink: #f0eee8; --mute: #a8a59c;
+    --line: #34322e; --soft: #24221f;
+    --fear: #f87171; --fear-soft: rgba(248, 113, 113, 0.14);
+    --brave: #4ade80; --brave-soft: rgba(74, 222, 128, 0.12);
+    --gold: #fbbf24; --gold-soft: rgba(251, 191, 36, 0.14);
+    --slate: #8b95a5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5; padding: 16px;
+  }
+  main { display: flex; flex-direction: column; gap: 20px; }
+
+  .banner { text-align: center; padding: 8px 8px 0; }
+  .banner .src { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin: 0; }
+  .banner .big { font-size: 1.35rem; font-weight: 800; line-height: 1.3; margin: 6px 0 0; letter-spacing: -0.01em; }
+  .banner .big em { font-style: normal; color: var(--fear); }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; }
+  .num { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+  h2 { margin: 2px 0 2px; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+  .sub { margin: 0 0 14px; font-size: 1rem; font-weight: 600; color: var(--mute); }
+  h3 { margin: 18px 0 8px; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+
+  blockquote { margin: 0; padding: 10px 14px; border-left: 4px solid var(--ink); background: var(--soft); border-radius: 0 8px 8px 0; font-size: 1rem; font-weight: 600; }
+  blockquote.fear { border-color: var(--fear); background: var(--fear-soft); }
+  blockquote.brave { border-color: var(--brave); background: var(--brave-soft); }
+  blockquote.gold { border-color: var(--gold); background: var(--gold-soft); }
+
+  svg { display: block; width: 100%; height: auto; margin: 6px 0 0; }
+  .curve { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .base { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .dip { fill: var(--fear-soft); }
+  .t { fill: var(--mute); font-size: 13px; font-family: system-ui, sans-serif; }
+  .t.ink { fill: var(--ink); font-weight: 700; }
+  .t.fear { fill: var(--fear); font-weight: 700; }
+  .t.brave { fill: var(--brave); font-weight: 700; }
+  .arrow { stroke: var(--mute); stroke-width: 1.5; fill: none; }
+  .arrow.fear { stroke: var(--fear); }
+
+  .masks { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+  .mask { background: var(--fear-soft); border: 1px solid var(--fear); border-radius: 10px; padding: 12px; }
+  .mask .label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fear); margin-bottom: 6px; }
+  .mask .says { display: block; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  .mask.most { border-width: 2px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 0.86rem; }
+  .box b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .box ul { margin: 6px 0 0; padding-left: 18px; }
+  .box li { margin: 2px 0; }
+  .box .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; margin-bottom: 6px; }
+  .tag.chose { background: var(--soft); color: var(--mute); }
+  .tag.loved { background: var(--gold-soft); color: var(--gold); }
+
+  .split { display: flex; border-radius: 8px; overflow: hidden; font-size: 0.8rem; font-weight: 600; color: #fff; }
+  .split div { flex: 1; padding: 10px; line-height: 1.3; }
+  .split .a { background: #b45309; }
+  .split .b { background: #64748b; }
+  .crossed { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 0.8rem; }
+  .crossed span { padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--mute); text-decoration: line-through; }
+  .crossed strong { padding: 3px 9px; border-radius: 999px; background: var(--brave-soft); color: var(--brave); }
+
+  .either { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; text-align: center; }
+  .either .p { border-radius: 10px; padding: 12px 10px; font-size: 0.86rem; }
+  .either .p b { display: block; font-size: 0.95rem; }
+  .either .p .s { display: block; margin-top: 8px; font-weight: 700; color: var(--fear); }
+  .either .p.theirs { background: var(--soft); }
+  .either .p.yours { background: var(--gold-soft); }
+  .either .eq { align-self: center; font-weight: 800; color: var(--mute); }
+
+  .story { font-size: 0.88rem; }
+  .story p { margin: 0 0 8px; }
+  .now { border-width: 2px; border-color: var(--ink); }
+  .now .row blockquote { height: 100%; }
+  .big-close { margin: 16px 0 0; text-align: center; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+  .footer { font-size: 0.74rem; color: var(--mute); text-align: center; margin: 0; }
+
+  @media (max-width: 540px) {
+    body { padding: 10px; }
+    section { padding: 14px; }
+    h2 { font-size: 1.3rem; }
+    .row { grid-template-columns: 1fr; }
+    .either { grid-template-columns: 1fr; }
+    .either .eq { justify-self: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="banner">
+    <p class="src">Graham Weaver &middot; &ldquo;How to Live an Asymmetric Life&rdquo; &middot; Stanford GSB</p>
+    <p class="big">&ldquo;The biggest obstacle you really have is going to be <em>fear</em>.&rdquo;</p>
+  </div>
+
+  <!-- ============ FEAR ============ -->
+  <section>
+    <span class="num">The obstacle</span>
+    <h2>Fear, and how it shows up</h2>
+    <p class="sub">It disguises itself.</p>
+
+    <blockquote class="fear">&ldquo;Fear is very manipulative, and it shows up in all these kinds of different ways. And it tries to disguise itself.&rdquo;</blockquote>
+
+    <h3>The disguises he named</h3>
+    <div class="masks">
+      <div class="mask"><span class="label">Disguised as</span><span class="says">&ldquo;I'm being practical.&rdquo;</span></div>
+      <div class="mask"><span class="label">Disguised as</span><span class="says">&ldquo;I'm helping you.&rdquo;</span></div>
+      <div class="mask"><span class="label">Disguised as</span><span class="says">&ldquo;I'm saving you.&rdquo;</span></div>
+      <div class="mask most"><span class="label">Most of all</span><span class="says">&ldquo;Not me, not now.&rdquo;</span></div>
+    </div>
+
+    <h3>His answer</h3>
+    <blockquote class="brave">&ldquo;Look fear in the eye and say to fear: not today. Today I'm going to play big.&rdquo;</blockquote>
+    <p class="story" style="margin:10px 0 0">He calls his principles &ldquo;the antidote to fear&rdquo;. He gives four. The two below are the ones on this page.</p>
+  </section>
+
+  <!-- ============ DO HARD THINGS ============ -->
+  <section>
+    <span class="num">Principle 1</span>
+    <h2>Do hard things</h2>
+    <p class="sub">Every change gets worse before it gets better.</p>
+
+    <blockquote>&ldquo;Any change that you want to make is almost always going to get worse first.&rdquo;</blockquote>
+
+    <svg viewBox="0 0 720 270" role="img" aria-label="A line that is flat, dips down, then climbs to a higher level. It repeats, and each dip is shallower than the one before. The first dip is labelled: the biggest part of that curve is just fear.">
+      <line class="base" x1="20" y1="150" x2="700" y2="150" />
+      <path class="dip" d="M96 150 C120 150 122 225 152 225 C178 225 180 150 198 150 Z" />
+      <path class="curve" d="M20 150 L90 150 C120 150 122 225 152 225 C188 225 190 105 222 105 L280 105 C298 105 300 140 320 140 C342 140 344 70 368 70 L420 70 C432 70 434 90 448 90 C466 90 468 42 488 42 L548 42 C556 42 558 52 568 52 C582 52 584 24 600 24 L700 24" />
+
+      <text class="t" x="20" y="140">comfortable</text>
+      <text class="t ink" x="152" y="250" text-anchor="middle">worse first</text>
+      <text class="t" x="222" y="95" text-anchor="middle">better</text>
+
+      <path class="arrow fear" d="M200 205 C230 205 250 200 262 192" />
+      <text class="t fear" x="268" y="190">&ldquo;The biggest part of that curve</text>
+      <text class="t fear" x="268" y="207">is just fear.&rdquo;</text>
+
+      <path class="arrow" d="M500 172 C490 140 470 108 454 98" />
+      <path class="arrow" d="M580 172 C584 130 576 90 570 60" />
+      <text class="t brave" x="490" y="188">Do hard things, and the dips</text>
+      <text class="t brave" x="490" y="205">&ldquo;get a lot shallower&rdquo;</text>
+    </svg>
+
+
+    <h3>The proof, from his rowing days</h3>
+    <p class="story" style="margin:0 0 8px">Each season, from September to March, he took roughly <strong>20 seconds</strong> off his 2,000&#8209;metre rowing test.</p>
+    <div class="split" role="img" aria-label="About 20 seconds: about 10 in the first two weeks, about 10 over six months of training">
+      <div class="a">~10 s in the <strong>first two weeks</strong></div>
+      <div class="b">~10 s from <strong>six months</strong> of rowing, stadium stairs and weights</div>
+    </div>
+    <p class="story" style="margin:10px 0 0">What changed in those first two weeks?</p>
+    <div class="crossed">
+      <span>cardiovascular fitness</span><span>strength</span><span>VO2 max</span><span>technique</span>
+      <strong>&ldquo;your comfort to be uncomfortable&rdquo;</strong>
+    </div>
+    <p class="story" style="margin:10px 0 14px">&ldquo;You realize that you could push yourself a lot harder than you thought you could.&rdquo;</p>
+
+    <blockquote class="brave">&ldquo;Everything that you want in this life is on the other side of worse first.&rdquo;</blockquote>
+  </section>
+
+  <!-- ============ DO YOUR THING ============ -->
+  <section>
+    <span class="num">Principle 2</span>
+    <h2>Do your thing</h2>
+    <p class="sub">You'll suffer either way, so choose something worth suffering for.</p>
+
+    <h3>There is no safe path</h3>
+    <blockquote class="fear">&ldquo;There's no easy path, there's no safe path&hellip; You're going to suffer either way.&rdquo;</blockquote>
+    <p class="story" style="margin:8px 0 12px">He takes this from the first idea in Buddhism, <em>dukkha</em>: there will be suffering.</p>
+    <div class="either">
+      <div class="p theirs"><b>Someone else's dream</b><span class="s">you suffer</span></div>
+      <div class="eq">=</div>
+      <div class="p yours"><b>Your thing</b><span class="s">you suffer</span></div>
+    </div>
+    <p class="story" style="margin:10px 0 0;text-align:center">&ldquo;Life is suffering, and so choose something worth suffering for.&rdquo;</p>
+
+    <h3>What your calculation leaves out</h3>
+    <blockquote class="gold">&ldquo;You're not factoring in you when you're turned on.&rdquo;</blockquote>
+
+    <blockquote style="margin-top:10px">&ldquo;You're not going to win doing someone else's dream. You can survive for a little while, but you're not going to win.&rdquo;</blockquote>
+
+    <h3>And at the end of the talk</h3>
+    <blockquote class="brave">&ldquo;There is suffering, you will suffer. So pick something worth suffering for.&rdquo;</blockquote>
+  </section>
+
+  <!-- ============ NOW IS THE TIME ============ -->
+  <section class="now">
+    <span class="num">So what do you do today?</span>
+    <h2>Now is the time</h2>
+    <p class="sub">How he closed the talk.</p>
+    <div class="row">
+      <blockquote class="fear">&ldquo;There's something that you fear right now. That's exactly where you should go.&rdquo;</blockquote>
+      <blockquote class="gold">&ldquo;There's something you're putting off right now. You should be doing that thing.&rdquo;</blockquote>
+    </div>
+    <p class="big-close">&ldquo;You did not come this far to play small.&rdquo;</p>
+  </section>
+
+  <p class="footer">Source: Graham Weaver, &ldquo;How to Live an Asymmetric Life&rdquo;, Last Lecture Series, Stanford GSB, 2023. Quotes lightly cleaned up from the transcript.</p>
+
+</main>
+</body>
+</html>
