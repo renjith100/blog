@@ -70,6 +70,8 @@
   .t.ink { fill: var(--ink); font-weight: 700; }
   .t.fear { fill: var(--fear); font-weight: 700; }
   .t.brave { fill: var(--brave); font-weight: 700; }
+  .curve.brave { stroke: var(--brave); }
+  .curve.mute { stroke: var(--mute); }
   .arrow { stroke: var(--mute); stroke-width: 1.5; fill: none; }
   .arrow.fear { stroke: var(--fear); }
 
@@ -89,13 +91,6 @@
   .tag.loved { background: var(--gold-soft); color: var(--gold); }
 
 
-  .either { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; text-align: center; }
-  .either .p { border-radius: 10px; padding: 12px 10px; font-size: 0.86rem; }
-  .either .p b { display: block; font-size: 0.95rem; }
-  .either .p .s { display: block; margin-top: 8px; font-weight: 700; color: var(--fear); }
-  .either .p.theirs { background: var(--soft); }
-  .either .p.yours { background: var(--gold-soft); }
-  .either .eq { align-self: center; font-weight: 800; color: var(--mute); }
 
   .story { font-size: 0.88rem; }
   .story p { margin: 0 0 8px; }
@@ -109,9 +104,7 @@
     section { padding: 14px; }
     h2 { font-size: 1.3rem; }
     .row { grid-template-columns: 1fr; }
-    .either { grid-template-columns: 1fr; }
-    .either .eq { justify-self: center; }
-  }
+      }
 </style>
 </head>
 <body>
@@ -185,11 +178,25 @@
     <h3>There is no safe path</h3>
     <blockquote class="fear">&ldquo;There's no easy path, there's no safe path&hellip; You're going to suffer either way.&rdquo;</blockquote>
     <p class="story" style="margin:8px 0 12px">He takes this from the first idea in Buddhism, <em>dukkha</em>: there will be suffering.</p>
-    <div class="either">
-      <div class="p theirs"><b>Someone else's dream</b><span class="s">you suffer</span></div>
-      <div class="eq">=</div>
-      <div class="p yours"><b>Your thing</b><span class="s">you suffer</span></div>
-    </div>
+    <svg viewBox="0 0 720 285" role="img" aria-label="One line splits into two paths. Both dip to the same depth through a shaded band labelled dukkha: you're going to suffer either way. The path labelled your thing then climbs and keeps climbing, marked: you when you're turned on. The path labelled someone else's dream climbs a little, then flattens out, marked: you can survive for a little while, but you're not going to win.">
+      <line class="base" x1="20" y1="150" x2="700" y2="150" />
+      <rect class="dip" x="106" y="150" width="144" height="82" rx="6" />
+      <path class="curve" d="M20 150 L108 150" />
+      <path class="curve mute" d="M108 150 C140 150 144 225 174 225 C202 225 206 150 244 150 C320 150 340 132 420 132 L700 132" />
+      <path class="curve brave" d="M108 150 C138 150 140 225 168 225 C196 225 200 150 238 150 C290 120 470 60 700 26" />
+
+      <text class="t" x="20" y="140">the choice</text>
+
+      <text class="t ink" x="178" y="252" text-anchor="middle">dukkha</text>
+      <text class="t fear" x="178" y="270" text-anchor="middle">&ldquo;You're going to suffer either way.&rdquo;</text>
+
+      <text class="t brave" x="700" y="18" text-anchor="end">Your thing</text>
+      <text class="t brave" x="400" y="76" text-anchor="end">&ldquo;you when you're turned on&rdquo;</text>
+
+      <text class="t ink" x="700" y="122" text-anchor="end">Someone else's dream</text>
+      <text class="t" x="700" y="172" text-anchor="end">&ldquo;You can survive for a little while,</text>
+      <text class="t" x="700" y="189" text-anchor="end">but you're not going to win.&rdquo;</text>
+    </svg>
     <p class="story" style="margin:10px 0 0;text-align:center">&ldquo;Life is suffering, and so choose something worth suffering for.&rdquo;</p>
 
     <h3>What your calculation leaves out</h3>
