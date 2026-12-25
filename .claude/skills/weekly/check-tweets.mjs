@@ -6,10 +6,14 @@
 // Prints one line per tweet and exits with 1 if any tweet is missing.
 // A tweet posted outside the week is only a warning: announcements are
 // sometimes picked up a day or two late.
+//
+// It fetches through app/components/fetch-tweet.ts, the same signed fetch
+// the site uses, so a tweet that passes here also embeds on the site. Node
+// 24 imports that .ts file directly.
 
 import fs from "node:fs";
 import path from "node:path";
-import { getTweet } from "react-tweet/api";
+import { fetchTweet } from "../../../app/components/fetch-tweet.ts";
 
 const week = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(week ?? "")) {
@@ -32,7 +36,7 @@ let missing = 0;
 for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
 	const text = fs.readFileSync(path.join(dir, file), "utf-8");
 	for (const [, id] of text.matchAll(/<Tweet\s+id="(\d+)"/g)) {
-		const tweet = await getTweet(id).catch(() => undefined);
+		const tweet = await fetchTweet(id);
 		if (!tweet) {
 			missing++;
 			console.log(`MISSING  ${file}  ${id}`);

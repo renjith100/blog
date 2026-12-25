@@ -112,12 +112,18 @@ summary: Claude Haiku 5.5 ships, Codex tasks move to the cloud, and Grok Bot get
 From the repo root, using Node 24 (`nvm use 24.14.1`):
 
 ```bash
-node .claude/skills/weekly/check-tweets.mjs <monday>   # every tweet loads
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON .claude/skills/weekly/check-tweets.mjs <monday>   # every tweet loads
 pnpm build                                             # frontmatter and dates are valid
 ```
 
 Fix every `MISSING`. A `WARN` (tweet posted outside the week) is fine when the
 date in the frontmatter is right.
+
+The check fetches tweets through `app/components/fetch-tweet.ts`, the same
+signed fetch the site's `<Tweet>` uses, so a tweet that passes here embeds on
+the site. If every tweet comes back `MISSING`, including ones already live, X
+has changed its embed API again: tell Renjith instead of dropping tweets. (It
+did on about 2026-12-19; the fix is from vercel/react-tweet#229.)
 
 ## 5. Hand over
 

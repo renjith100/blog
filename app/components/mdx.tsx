@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import React from "react";
-import { Tweet } from "react-tweet";
 import remarkGfm from "remark-gfm";
 import { highlight } from "sugar-high";
 import { Interactive } from "./interactive-embed";
+import { Tweet } from "./tweet";
 import { YouTube } from "./youtube-embed";
 
 /**
